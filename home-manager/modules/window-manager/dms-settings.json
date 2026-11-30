@@ -471,8 +471,9 @@
   "batterySuspendBehavior": 0,
   "batteryProfileName": "0",
   "batteryChargeLimit": 100,
-  "batteryCriticalThreshold": 5,
-  "batteryLowThreshold": 15,
+  "batteryCriticalThreshold": 3,
+  "batteryCriticalAnimation": false,
+  "batteryLowThreshold": 10,
   "batteryNotifyLow": true,
   "batteryAutoPowerSaver": true,
   "lockBeforeSuspend": true,
@@ -564,6 +565,7 @@
       "autoHide": false,
       "autoHideDelay": 250,
       "barInsetPadding": 10,
+      "batteryColorMode": "theme",
       "borderColor": "surfaceText",
       "borderEnabled": false,
       "borderOpacity": 1,
@@ -672,15 +674,15 @@
         {
           "enabled": true,
           "id": "cpuUsage",
-          "overflowMode": "section",
-          "minimumWidth": false
+          "minimumWidth": false,
+          "overflowMode": "section"
         },
         {
           "enabled": true,
           "id": "memUsage",
-          "showSwap": false,
+          "minimumWidth": false,
           "showInGb": true,
-          "minimumWidth": false
+          "showSwap": false
         },
         {
           "enabled": true,
@@ -691,13 +693,13 @@
           "id": "voxtype"
         },
         {
+          "batteryStyle": "icon",
           "enabled": true,
           "id": "battery",
-          "showBatteryTime": false,
+          "showBatteryPercentOnlyOnBattery": false,
           "showBatteryPowerCharging": false,
           "showBatteryPowerDischarging": false,
-          "showBatteryPercentOnlyOnBattery": false,
-          "batteryStyle": "icon"
+          "showBatteryTime": false
         },
         {
           "enabled": true,
@@ -739,8 +741,7 @@
       "widgetOutlineThickness": 1,
       "widgetPadding": 8,
       "widgetStyle": "pills",
-      "widgetTransparency": 1,
-      "batteryColorMode": "theme"
+      "widgetTransparency": 1
     }
   ],
   "desktopWidgetInstances": [],
