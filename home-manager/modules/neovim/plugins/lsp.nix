@@ -1,16 +1,4 @@
 { pkgs, ... }:
-let
-  pylspPython = pkgs.python3.withPackages (
-    ps: with ps; [
-      black
-      isort
-      mypy
-      pyls-isort
-      # python-lsp-black
-      python-lsp-server
-    ]
-  );
-in
 {
   # Make a default vale config file so the LSP doesn't explode
   xdg.configFile."vale/.vale.ini".text = "";
@@ -109,16 +97,31 @@ in
         ["ocamllsp"] = {
           cmd = { "${pkgs.ocamlPackages.ocaml-lsp}/bin/ocamllsp" },
         },
-        ["pylsp"] = {
-          cmd = { "${pylspPython}/bin/pylsp" },
+        ["basedpyright"] = {
+          cmd = { "${pkgs.basedpyright}/bin/basedpyright-langserver", "--stdio" },
           settings = {
-            pylsp = {
-              plugins = {
-                pyls_black = { enabled = true },
-                isort = { enabled = true, profile = "black" },
+            basedpyright = {
+              analysis = {
+                typeCheckingMode = "standard",
+                inlayHints = {
+                  variableTypes = true,
+                  callArgumentNames = true,
+                  functionReturnTypes = true,
+                  genericTypes = true,
+                },
               },
             },
           },
+        },
+        ["ruff"] = {
+          cmd = { "${pkgs.ruff}/bin/ruff", "server" },
+          -- Formatting is handled by conform.nvim (which picks black or ruff per
+          -- project). Without this, <C-f>'s lsp_fallback = "always" would also run
+          -- ruff's formatter on top of black.
+          on_attach = function(client)
+            client.server_capabilities.documentFormattingProvider = false
+            client.server_capabilities.documentRangeFormattingProvider = false
+          end,
         },
         ["rust_analyzer"] = {
           cmd = { "${pkgs.rust-analyzer}/bin/rust-analyzer" },
