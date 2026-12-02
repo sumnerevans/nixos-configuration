@@ -72,6 +72,19 @@
           root_markers = { '.git' },
           settings = {
             hledger = {
+              cli = {
+                path = "${pkgs.hledger}/bin/hledger",
+              },
+              completion = {
+                accountScope = "all",
+              },
+              diagnostics = {
+                accountCheck = "strict",
+                undeclaredCommodities = true,
+              },
+              features = {
+                codeLens = true,
+              },
               inlayHints = {
                 runningBalances = true,
               },
@@ -162,6 +175,9 @@
           local client = vim.lsp.get_client_by_id(ev.data.client_id)
           if client.server_capabilities.inlayHintProvider then
             vim.lsp.inlay_hint.enable(true, { bufnr = ev.buf })
+          end
+          if client.server_capabilities.codeLensProvider then
+            vim.lsp.codelens.enable(true, { bufnr = ev.buf })
           end
 
           -- Buffer local mappings.
