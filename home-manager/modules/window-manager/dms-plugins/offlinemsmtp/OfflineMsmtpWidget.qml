@@ -8,6 +8,13 @@ PluginComponent {
     id: root
 
     property bool sendEnabled: false
+    property int unsentCount: 0
+    readonly property bool hasUnsent: unsentCount > 0
+    readonly property color pillContentColor: {
+        if (root.hasUnsent)
+            return Theme.onError
+        return root.sendEnabled ? Theme.primary : Theme.surfaceVariantText
+    }
 
     Timer {
         interval: 5000
@@ -17,12 +24,20 @@ PluginComponent {
         onTriggered: root.checkStatus()
     }
 
+    // Prints "<send enabled 0|1> <number of queued messages>". offlinemsmtp
+    // stores one file per queued message in its outbox and uses dotfiles for
+    // messages that are still being written.
     function checkStatus() {
         Proc.runCommand(
-            "offlinemsmtp.checkFile",
-            ["sh", "-c", "test -f \"$HOME/tmp/offlinemsmtp-sendmail\" && echo 1 || echo 0"],
+            "offlinemsmtp.checkStatus",
+            ["sh", "-c",
+             "if test -f \"$HOME/tmp/offlinemsmtp-sendmail\"; then e=1; else e=0; fi; "
+             + "n=$(find \"$HOME/.offlinemsmtp-outbox\" -maxdepth 1 -type f ! -name '.*' 2>/dev/null | wc -l); "
+             + "echo \"$e $n\""],
             function(stdout, exitCode) {
-                root.sendEnabled = stdout.trim() === "1"
+                const parts = stdout.trim().split(/\s+/)
+                root.sendEnabled = parts[0] === "1"
+                root.unsentCount = parseInt(parts[1]) || 0
             },
             100
         )
@@ -37,34 +52,92 @@ PluginComponent {
         root.sendEnabled = !root.sendEnabled
     }
 
+    // The bar pill that hosts the content does not expose its background to
+    // plugins directly, so find it by walking up to the item with fillColor.
+    function findPill(item) {
+        for (let p = item ? item.parent : null; p; p = p.parent) {
+            if (p.fillColor !== undefined)
+                return p
+        }
+        return null
+    }
+
     pillClickAction: () => { root.toggle() }
 
     horizontalBarPill: Component {
         Item {
-            implicitWidth: mailIcon.width
-            implicitHeight: mailIcon.height
+            id: hContent
+            property var pill: null
+            implicitWidth: hRow.implicitWidth
+            implicitHeight: hRow.implicitHeight
 
-            DankIcon {
-                id: mailIcon
+            Component.onCompleted: pill = root.findPill(hContent)
+
+            Binding {
+                target: hContent.pill
+                property: "fillColor"
+                value: Theme.error
+                when: root.hasUnsent && hContent.pill !== null
+            }
+
+            Row {
+                id: hRow
                 anchors.centerIn: parent
-                name: "send"
-                size: Theme.barIconSize(root.barThickness, -4)
-                color: root.sendEnabled ? Theme.primary : Theme.surfaceVariantText
+                spacing: Theme.spacingXS
+
+                DankIcon {
+                    anchors.verticalCenter: parent.verticalCenter
+                    name: "send"
+                    size: Theme.barIconSize(root.barThickness, -4)
+                    color: root.pillContentColor
+                }
+
+                StyledText {
+                    anchors.verticalCenter: parent.verticalCenter
+                    visible: root.hasUnsent
+                    text: root.unsentCount
+                    font.pixelSize: Theme.barTextSize(root.barThickness, root.barConfig?.fontScale, root.barConfig?.maximizeWidgetText)
+                    color: root.pillContentColor
+                }
             }
         }
     }
 
     verticalBarPill: Component {
         Item {
-            implicitWidth: mailIcon.width
-            implicitHeight: mailIcon.height + Theme.spacingM * 2
+            id: vContent
+            property var pill: null
+            implicitWidth: vColumn.implicitWidth
+            implicitHeight: vColumn.implicitHeight + Theme.spacingM * 2
 
-            DankIcon {
-                id: mailIcon
+            Component.onCompleted: pill = root.findPill(vContent)
+
+            Binding {
+                target: vContent.pill
+                property: "fillColor"
+                value: Theme.error
+                when: root.hasUnsent && vContent.pill !== null
+            }
+
+            Column {
+                id: vColumn
                 anchors.centerIn: parent
-                name: "send"
-                size: Theme.barIconSize(root.barThickness, -4)
-                color: root.sendEnabled ? Theme.primary : Theme.surfaceVariantText
+                spacing: Theme.spacingXS
+
+                DankIcon {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    name: "send"
+                    size: Theme.barIconSize(root.barThickness, -4)
+                    color: root.pillContentColor
+                }
+
+                StyledText {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    visible: root.hasUnsent
+                    text: root.unsentCount
+                    font.pixelSize: Theme.barTextSize(root.barThickness, root.barConfig?.fontScale, root.barConfig?.maximizeWidgetText)
+                    color: root.pillContentColor
+                }
             }
         }
     }

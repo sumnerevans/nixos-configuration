@@ -1,7 +1,7 @@
 {
     "id": "offlinemsmtp",
     "name": "Offline MSMTP Send Toggle",
-    "description": "Shows whether offlinemsmtp email sending is enabled and toggles it",
+    "description": "Shows whether offlinemsmtp email sending is enabled, how many messages are unsent, and toggles sending",
     "version": "1.0.0",
     "author": "Sumner Evans",
     "type": "widget",
