@@ -26,7 +26,6 @@ in
       (helper.commonConfig accountConfig)
       (helper.imapnotifyConfig accountConfig)
       (helper.signatureConfig accountConfig)
-      helper.gpgConfig
       {
         flavor = "gmail.com";
         folders = {
