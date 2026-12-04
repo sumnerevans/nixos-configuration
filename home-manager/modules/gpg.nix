@@ -10,7 +10,10 @@ let
   xorgCfg = config.xorg;
 in
 {
-  programs.gpg.enable = true;
+  programs.gpg = {
+    enable = true;
+    settings.keyserver = "hkps://keys.openpgp.org";
+  };
 
   # Make the gpg-agent work
   services.gpg-agent = {
