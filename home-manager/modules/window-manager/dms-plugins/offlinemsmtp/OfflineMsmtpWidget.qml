@@ -15,6 +15,9 @@ PluginComponent {
             return Theme.onError
         return root.sendEnabled ? Theme.primary : Theme.surfaceVariantText
     }
+    // The red unsent background washes out the color difference between the
+    // enabled and disabled states, so the icon shape carries the state too.
+    readonly property string pillIconName: root.sendEnabled ? "send" : "cancel_schedule_send"
 
     Timer {
         interval: 5000
@@ -87,7 +90,7 @@ PluginComponent {
 
                 DankIcon {
                     anchors.verticalCenter: parent.verticalCenter
-                    name: "send"
+                    name: root.pillIconName
                     size: Theme.barIconSize(root.barThickness, -4)
                     color: root.pillContentColor
                 }
@@ -126,7 +129,7 @@ PluginComponent {
 
                 DankIcon {
                     anchors.horizontalCenter: parent.horizontalCenter
-                    name: "send"
+                    name: root.pillIconName
                     size: Theme.barIconSize(root.barThickness, -4)
                     color: root.pillContentColor
                 }
