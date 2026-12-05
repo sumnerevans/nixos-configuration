@@ -569,6 +569,15 @@ in
           {
             _args = [
               {
+                name = "no-opacity-obs";
+                match.class = "com.obsproject.Studio";
+                opacity = "1.0 override";
+              }
+            ];
+          }
+          {
+            _args = [
+              {
                 name = "float-bitwarden";
                 match.class = "chrome-nngceckbapebfimnlniiiahkandclblb-Default";
                 float = true;
