@@ -49,6 +49,7 @@ in
       enable = true;
       telemetry.mode = "on";
     };
+    programs.gcc.enable = true; # cgo
 
     # Enable developer programs
     programs.claude-code = {
