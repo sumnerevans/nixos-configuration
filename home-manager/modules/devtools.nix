@@ -58,7 +58,7 @@ in
         tui = "fullscreen";
         theme = "auto";
         editorMode = "vim";
-        permissions.defaultMode = "manual";
+        permissions.defaultMode = "acceptEdits";
         permissions.allow = [
           "WebSearch"
           "WebFetch"
