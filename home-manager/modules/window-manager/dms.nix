@@ -17,6 +17,9 @@
   ];
 
   config = lib.mkIf config.dms.enable {
+    # DMS builds Dux Icons in-process but only offers them when this command is installed
+    home.packages = [ pkgs.dux-icons ];
+
     systemd.user.services.dms.Unit.Wants = [ config.programs.dank-material-shell.systemd.target ];
 
     programs.dank-material-shell = {

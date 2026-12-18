@@ -103,6 +103,7 @@
         (self: super: { inherit (tracktime.packages.${system}) tracktime; })
         (self: super: { inherit (webfortune.packages.${system}) webfortune; })
         nur.overlays.default
+        (final: prev: { dux-icons = final.callPackage ./pkgs/dux-icons.nix { }; })
 
         # The upstream keyring tests fail in Nix builds; see https://github.com/NixOS/nixpkgs/issues/576985
         (final: prev: {

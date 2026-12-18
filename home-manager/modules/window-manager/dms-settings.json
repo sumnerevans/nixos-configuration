@@ -220,7 +220,7 @@
     {
       "id": "dock",
       "name": "Dock",
-      "enabled": false,
+      "enabled": true,
       "screenPreferences": [
         "all"
       ],
@@ -438,9 +438,14 @@
   "dankLauncherV2UnloadOnClose": false,
   "dashOptions": {},
   "networkPreference": "wifi",
-  "iconThemeDark": "Papirus-Dark",
-  "iconThemeLight": "Papirus",
-  "iconThemePerMode": true,
+  "iconThemeDark": "dux-icons",
+  "iconThemeLight": "System Default",
+  "iconThemePerMode": false,
+  "iconAppStyle": "themed",
+  "iconFinish": "highlight",
+  "iconFinishStrength": -1,
+  "iconTileColor": "edge",
+  "iconColorSource": "score",
   "cursorSettings": {
     "dwl": {
       "cursorHideTimeout": 0
@@ -679,33 +684,33 @@
         {
           "enabled": true,
           "id": "sysmon",
-          "popout": "processes",
           "metrics": [
             {
               "device": "cpu",
+              "graph": false,
+              "on": true,
               "vals": [
                 "usage"
-              ],
-              "graph": false,
-              "on": true
+              ]
             },
             {
               "device": "memory",
+              "graph": false,
+              "on": true,
               "vals": [
                 "used"
-              ],
-              "graph": false,
-              "on": true
+              ]
             },
             {
               "device": "disk",
+              "graph": false,
+              "on": true,
               "vals": [
                 "space"
-              ],
-              "graph": false,
-              "on": true
+              ]
             }
-          ]
+          ],
+          "popout": "processes"
         },
         {
           "enabled": true,
@@ -716,14 +721,14 @@
           "id": "voxtype"
         },
         {
+          "batteryDirection": "vertical",
           "batteryStyle": "icon",
           "enabled": true,
           "id": "battery",
           "showBatteryPercentOnlyOnBattery": false,
           "showBatteryPowerCharging": false,
           "showBatteryPowerDischarging": false,
-          "showBatteryTime": false,
-          "batteryDirection": "vertical"
+          "showBatteryTime": false
         },
         {
           "enabled": true,
@@ -734,13 +739,13 @@
           "showBluetoothIcon": true,
           "showBrightnessIcon": false,
           "showBrightnessPercent": false,
+          "showDoNotDisturbIcon": true,
           "showMicIcon": false,
           "showMicPercent": true,
           "showNetworkIcon": true,
           "showPrinterIcon": false,
           "showScreenSharingIcon": true,
-          "showVpnIcon": true,
-          "showDoNotDisturbIcon": true
+          "showVpnIcon": true
         }
       ],
       "screenPreferences": [
@@ -772,17 +777,17 @@
   "desktopWidgetInstances": [],
   "desktopWidgetGroups": [],
   "builtInPluginSettings": {
-    "dms_settings_search": {
-      "trigger": "?"
-    },
-    "dms_qr_generator": {
-      "trigger": "qrg"
+    "dms_clipboard_search": {
+      "trigger": "cb"
     },
     "dms_power": {
       "trigger": "pw"
     },
-    "dms_clipboard_search": {
-      "trigger": "cb"
+    "dms_qr_generator": {
+      "trigger": "qrg"
+    },
+    "dms_settings_search": {
+      "trigger": "?"
     }
   },
   "clipboardEnterToPaste": false,
