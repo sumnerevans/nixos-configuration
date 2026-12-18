@@ -263,7 +263,7 @@ in
             {
               _args = [
                 "Print"
-                (lua ''hl.dsp.exec_cmd("dms screenshot --no-notify --dir ${config.home.homeDirectory}/tmp")'')
+                (lua ''hl.dsp.exec_cmd("dms screenshot draw --no-notify --dir ${config.home.homeDirectory}/tmp")'')
               ];
             }
             {
@@ -281,7 +281,7 @@ in
             {
               _args = [
                 (mod "SHIFT + C")
-                (lua ''hl.dsp.exec_cmd("dms screenshot --no-notify --dir ${config.home.homeDirectory}/tmp")'')
+                (lua ''hl.dsp.exec_cmd("dms screenshot draw --no-notify --dir ${config.home.homeDirectory}/tmp")'')
               ];
             }
             {
