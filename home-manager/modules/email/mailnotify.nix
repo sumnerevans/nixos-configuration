@@ -16,7 +16,7 @@ in
 
     Service = {
       ExecStart = ''
-        ${pkgs.mailnotify}/bin/mailnotify ${config.accounts.email.maildirBasePath} ${pkgs.papirus-icon-theme}/Papirus/64x64/apps/gmail-notify-icon.svg
+        ${pkgs.mailnotify}/bin/mailnotify ${config.accounts.email.maildirBasePath} ${pkgs.papirus-icon-theme}/share/icons/Papirus/64x64/apps/gmail-notify-icon.svg
       '';
       Restart = "always";
       RestartSec = 5;
