@@ -40,9 +40,13 @@
     nix = {
       settings = {
         download-buffer-size = 4294967296; # 4 GiB
-        extra-substituters = [ "https://colmena.cachix.org" ];
+        extra-substituters = [
+          "https://colmena.cachix.org"
+          "https://nix-cache.duxlabs.dev"
+        ];
         extra-trusted-public-keys = [
           "colmena.cachix.org-1:7BzpDnjjH8ki2CT3f6GdOk7QAzPOl+1t3LvTLXqYcSg="
+          "dux-1:lrBykuzHKu9F6WsCbK83C9/uOrfqUY1kflRZtrUcMF0="
         ];
         trusted-users = [
           "root"
