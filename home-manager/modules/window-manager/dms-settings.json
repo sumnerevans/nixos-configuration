@@ -187,6 +187,7 @@
   "showSeconds": true,
   "padHours12Hour": false,
   "useFahrenheit": true,
+  "motionDuration": 0,
   "enableRippleEffects": true,
   "wallpaperFillMode": "Fill",
   "lockDateFormat": "dddd, MMMM d",
@@ -240,10 +241,12 @@
       "smartAutoHide": false,
       "useOverlayLayer": false,
       "editOnRightClick": false,
+      "showEditWidgetsInContextMenu": true,
       "showOnFullscreen": false,
       "openOnOverview": false,
       "groupByApp": false,
       "separatePinnedAndRunningApps": false,
+      "showRunningApps": true,
       "restoreSpecialWorkspaceOnClick": false,
       "isolateDisplays": false,
       "indicatorStyle": "circle",
@@ -301,10 +304,10 @@
   "controlCenterTileColorMode": "primary",
   "buttonColorMode": "primary",
   "windSpeedUnit": "kmh",
-  "syncComponentAnimationSpeeds": true,
   "blurredWallpaperLayer": false,
   "blurWallpaperOnOverview": true,
   "systemTrayIconTintMode": "none",
+  "controlCenterColumns": 8,
   "controlCenterWidgets": [
     {
       "enabled": true,
@@ -424,7 +427,9 @@
   "spotlightSectionViewModes": {
     "plugin_webSearch": "list"
   },
-  "appDrawerSectionViewModes": {},
+  "appDrawerSectionViewModes": {
+    "apps": "list"
+  },
   "dankLauncherV2Size": "compact",
   "dankLauncherV2BorderEnabled": false,
   "dankLauncherV2BorderThickness": 2,
@@ -565,7 +570,7 @@
       "autoHide": false,
       "autoHideDelay": 250,
       "barInsetPadding": 10,
-      "batteryColorMode": "theme",
+      "batteryColorMode": "lowcharging",
       "borderColor": "surfaceText",
       "borderEnabled": false,
       "borderOpacity": 1,
@@ -673,16 +678,34 @@
         },
         {
           "enabled": true,
-          "id": "cpuUsage",
-          "minimumWidth": false,
-          "overflowMode": "section"
-        },
-        {
-          "enabled": true,
-          "id": "memUsage",
-          "minimumWidth": false,
-          "showInGb": true,
-          "showSwap": false
+          "id": "sysmon",
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "cpu",
+              "vals": [
+                "usage"
+              ],
+              "graph": false,
+              "on": true
+            },
+            {
+              "device": "memory",
+              "vals": [
+                "used"
+              ],
+              "graph": false,
+              "on": true
+            },
+            {
+              "device": "disk",
+              "vals": [
+                "space"
+              ],
+              "graph": false,
+              "on": true
+            }
+          ]
         },
         {
           "enabled": true,
@@ -699,7 +722,8 @@
           "showBatteryPercentOnlyOnBattery": false,
           "showBatteryPowerCharging": false,
           "showBatteryPowerDischarging": false,
-          "showBatteryTime": false
+          "showBatteryTime": false,
+          "batteryDirection": "vertical"
         },
         {
           "enabled": true,
@@ -715,7 +739,8 @@
           "showNetworkIcon": true,
           "showPrinterIcon": false,
           "showScreenSharingIcon": true,
-          "showVpnIcon": true
+          "showVpnIcon": true,
+          "showDoNotDisturbIcon": true
         }
       ],
       "screenPreferences": [
@@ -749,10 +774,19 @@
   "builtInPluginSettings": {
     "dms_settings_search": {
       "trigger": "?"
+    },
+    "dms_qr_generator": {
+      "trigger": "qrg"
+    },
+    "dms_power": {
+      "trigger": "pw"
+    },
+    "dms_clipboard_search": {
+      "trigger": "cb"
     }
   },
   "clipboardEnterToPaste": false,
   "launcherPluginVisibility": {},
   "launcherPluginOrder": [],
-  "configVersion": 42
+  "configVersion": 52
 }
