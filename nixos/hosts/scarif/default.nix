@@ -25,6 +25,17 @@
     }
   ];
 
+  # Keep the speakers and HDMI outputs available together; see the profile set
+  # for how WirePlumber chooses between its profiles.
+  services.pipewire.wireplumber.extraConfig."51-scarif-speakers-and-hdmi" = {
+    "monitor.alsa.rules" = [
+      {
+        matches = [ { "device.name" = "alsa_card.pci-0000_00_1f.3"; } ];
+        actions.update-props."device.profile-set" = "${./acp-speakers-and-hdmi.conf}";
+      }
+    ];
+  };
+
   programs.steam.enable = true;
 
   # Run local language models on demand. Keep the API bound to localhost;
