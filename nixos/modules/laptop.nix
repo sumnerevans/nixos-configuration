@@ -51,15 +51,11 @@
       efi.canTouchEfiVariables = true;
     };
 
-    # Temporary in-RAM Filesystems.
-    fileSystems."/home/sumner/tmp" = {
-      fsType = "tmpfs";
-      options = [
-        "nosuid"
-        "nodev"
-        "size=${toString config.ramSize}G"
-      ];
-    };
+    # ~/tmp lives on disk and is emptied on every boot. The "!" limits the
+    # rule to boot so that activating a new generation doesn't empty it.
+    systemd.tmpfiles.rules = [
+      "D! /home/sumner/tmp 0700 sumner users -"
+    ];
 
     networking.networkmanager.enable = true;
     networking.usePredictableInterfaceNames = true;
