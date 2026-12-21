@@ -30,6 +30,15 @@ in
       services.logrotate.enable = true;
     };
 
+  jedha = {
+    deployment = {
+      targetHost = "192.168.0.124";
+      tags = [ "home" ];
+    };
+
+    imports = [ ./hosts/jedha ];
+  };
+
   morak = {
     deployment = {
       targetHost = "morak.sumnerevans.com";
