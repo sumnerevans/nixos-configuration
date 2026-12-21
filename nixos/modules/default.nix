@@ -77,13 +77,5 @@
 
     # Add exFAT driver
     system.fsPackages = [ pkgs.exfat ];
-
-    # Enable tailscale across the fleet
-    environment.systemPackages = [ pkgs.tailscale ];
-    services.tailscale = {
-      enable = true;
-      useRoutingFeatures = "both";
-      openFirewall = true;
-    };
   };
 }

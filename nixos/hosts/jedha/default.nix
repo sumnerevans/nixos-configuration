@@ -23,6 +23,12 @@
   # NetworkManager runs the wired connection and keeps Wi-Fi available.
   networking.networkmanager.enable = true;
 
+  # Jedha is the tailnet's exit node, so traffic can leave through home.
+  services.tailscale = {
+    useRoutingFeatures = "server";
+    extraSetFlags = [ "--advertise-exit-node" ];
+  };
+
   # Jedha has no healthchecks.io check.
   services.healthcheck.enable = lib.mkForce false;
 
