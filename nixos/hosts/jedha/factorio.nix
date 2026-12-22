@@ -1,5 +1,19 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 let
+  # Clients must run the same version as the server. Bump this when Factorio
+  # releases a new stable version and nixpkgs hasn't caught up.
+  version = "2.1.28";
+  package = pkgs.factorio-headless.override {
+    versions.x86_64-linux.headless.stable = {
+      inherit version;
+      name = "factorio_headless_x64-${version}.tar.xz";
+      url = "https://factorio.com/get-download/${version}/headless/linux64";
+      sha256 = "5f207455970c4cfb9eee40c258c08122c7544a2b1f2bcf9d02bb94d901c33cbb";
+      tarDirectory = "x64";
+      needsAuth = false;
+    };
+  };
+
   # A JSON object merged into the server settings, holding the game password:
   # { "game_password": "..." }
   settingsKey = "factorio-settings.json";
@@ -9,6 +23,7 @@ in
   # content, and a new map enables all of it.
   services.factorio = {
     enable = true;
+    inherit package;
     game-name = "Panda Bears";
     description = "Factorio: Space Age";
     saveName = "panda-bears";
