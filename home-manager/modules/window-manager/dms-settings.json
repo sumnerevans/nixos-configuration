@@ -304,6 +304,7 @@
   "controlCenterTileColorMode": "primary",
   "buttonColorMode": "primary",
   "windSpeedUnit": "kmh",
+  "reduceMotion": false,
   "blurredWallpaperLayer": false,
   "blurWallpaperOnOverview": true,
   "systemTrayIconTintMode": "none",
@@ -313,104 +314,134 @@
       "enabled": true,
       "h": 1,
       "id": "user",
-      "w": 5
+      "w": 5,
+      "col": 0,
+      "row": 0
     },
     {
       "enabled": true,
       "h": 1,
       "id": "settings",
       "small": true,
-      "w": 1
+      "w": 1,
+      "col": 5,
+      "row": 0
     },
     {
       "enabled": true,
       "h": 1,
       "id": "lock",
       "small": true,
-      "w": 1
+      "w": 1,
+      "col": 6,
+      "row": 0
     },
     {
       "enabled": true,
       "h": 1,
       "id": "power",
       "small": true,
-      "w": 1
+      "w": 1,
+      "col": 7,
+      "row": 0
     },
     {
       "enabled": true,
       "h": 1,
       "id": "volumeSlider",
-      "w": 4
+      "w": 4,
+      "col": 0,
+      "row": 1
     },
     {
       "enabled": true,
       "h": 1,
       "id": "brightnessSlider",
-      "w": 4
+      "w": 4,
+      "col": 4,
+      "row": 1
     },
     {
       "enabled": true,
       "h": 1,
       "id": "wifi",
-      "w": 4
+      "w": 4,
+      "col": 0,
+      "row": 2
     },
     {
       "enabled": true,
       "h": 1,
       "id": "bluetooth",
-      "w": 4
+      "w": 4,
+      "col": 4,
+      "row": 2
     },
     {
       "enabled": true,
       "h": 1,
       "id": "audioOutput",
-      "w": 4
+      "w": 4,
+      "col": 0,
+      "row": 3
     },
     {
       "enabled": true,
       "h": 1,
       "id": "audioInput",
-      "w": 4
+      "w": 4,
+      "col": 4,
+      "row": 3
     },
     {
       "enabled": true,
       "h": 1,
       "id": "nightMode",
-      "w": 4
+      "w": 4,
+      "col": 0,
+      "row": 4
     },
     {
       "enabled": true,
       "h": 1,
       "id": "darkMode",
-      "w": 4
-    },
-    {
-      "enabled": true,
-      "h": 1,
-      "id": "plugin_dmsScreenshot",
-      "w": 4
+      "w": 4,
+      "col": 4,
+      "row": 4
     },
     {
       "enabled": true,
       "h": 1,
       "id": "builtin_cups",
-      "w": 4
+      "w": 4,
+      "col": 4,
+      "row": 5
     },
     {
       "enabled": true,
       "h": 1,
       "id": "edit",
       "small": true,
-      "w": 1
+      "w": 1,
+      "col": 0,
+      "row": 7
     },
     {
       "col": 0,
       "enabled": true,
       "h": 1,
       "id": "runningApps",
-      "row": 7,
+      "row": 8,
       "small": true,
       "w": 4
+    },
+    {
+      "id": "builtin_tailscale",
+      "enabled": true,
+      "w": 4,
+      "h": 1,
+      "col": 0,
+      "row": 6
     }
   ],
   "workspaceNameIcons": {},
@@ -438,7 +469,7 @@
   "dankLauncherV2UnloadOnClose": false,
   "dashOptions": {},
   "networkPreference": "wifi",
-  "iconThemeDark": "dux-icons",
+  "iconThemeDark": "System Default",
   "iconThemeLight": "System Default",
   "iconThemePerMode": false,
   "iconAppStyle": "themed",
