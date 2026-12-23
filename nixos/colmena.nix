@@ -32,7 +32,7 @@ in
 
   jedha = {
     deployment = {
-      targetHost = "192.168.0.124";
+      targetHost = "jedha";
       tags = [ "home" ];
     };
 
