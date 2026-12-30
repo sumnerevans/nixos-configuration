@@ -28,7 +28,6 @@ in
     mkpasswd
     ncdu
     nodejs
-    nox
     openssl
     pciutils
     pwgen
@@ -73,8 +72,6 @@ in
 
     # Virtual Machine Client
     virt-manager
-
-    ytmdesktop
   ];
 
   programs.bat.enable = true;
