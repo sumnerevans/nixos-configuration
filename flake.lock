@@ -267,28 +267,6 @@
         "type": "github"
       }
     },
-    "gitignore": {
-      "inputs": {
-        "nixpkgs": [
-          "webfortune",
-          "templ",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1762808025,
-        "narHash": "sha256-XmjITeZNMTQXGhhww6ed/Wacy2KzD6svioyCX7pkUu4=",
-        "owner": "hercules-ci",
-        "repo": "gitignore.nix",
-        "rev": "cb5e3fdca1de58ccbc3ef53de65bd372b48f567c",
-        "type": "github"
-      },
-      "original": {
-        "owner": "hercules-ci",
-        "repo": "gitignore.nix",
-        "type": "github"
-      }
-    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -597,30 +575,6 @@
         "type": "github"
       }
     },
-    "templ": {
-      "inputs": {
-        "gitignore": "gitignore",
-        "nixpkgs": [
-          "webfortune",
-          "nixpkgs"
-        ],
-        "version": "version"
-      },
-      "locked": {
-        "lastModified": 1793004651,
-        "narHash": "sha256-QViQAMtCqaXS4GodlSCW/nE4Sox+EF49sbb7h9RBIS0=",
-        "owner": "a-h",
-        "repo": "templ",
-        "rev": "ed4e7663123ae9169ff5b378b055a99012ba5f5a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "a-h",
-        "ref": "v0.3.1100",
-        "repo": "templ",
-        "type": "github"
-      }
-    },
     "tracktime": {
       "inputs": {
         "flake-parts": [
@@ -641,28 +595,6 @@
       "original": {
         "owner": "sumnerevans",
         "repo": "tracktime",
-        "type": "github"
-      }
-    },
-    "version": {
-      "inputs": {
-        "nixpkgs": [
-          "webfortune",
-          "templ",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1785656599,
-        "narHash": "sha256-8uEQBbupqXo3MH0Kufz544tVNnwM5Wfsp7m1sbF2Q0M=",
-        "owner": "a-h",
-        "repo": "version",
-        "rev": "913277d49bdedfcfb02abff1481155ec50000d4b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "a-h",
-        "repo": "version",
         "type": "github"
       }
     },
@@ -695,15 +627,14 @@
         ],
         "nixpkgs": [
           "nixpkgs"
-        ],
-        "templ": "templ"
+        ]
       },
       "locked": {
-        "lastModified": 1793721763,
-        "narHash": "sha256-0Ac8tXt44+x3mU2M1us1nEBvJw1gA9UkYopnB1xOVHI=",
+        "lastModified": 1798607964,
+        "narHash": "sha256-9l4kFRrCY8I3j6i5LqUEEWWEFnGsOkqx6SouBw5Meks=",
         "owner": "sumnerevans",
         "repo": "webfortune",
-        "rev": "28221bc44279dee7293655c2b1ccae6eb1e1e6ee",
+        "rev": "e47133ca60b0bcff855fe1a79d37152a1d4c759b",
         "type": "github"
       },
       "original": {
