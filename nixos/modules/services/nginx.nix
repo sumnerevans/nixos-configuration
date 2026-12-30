@@ -15,6 +15,10 @@ in
       eventsConfig = ''
         worker_connections 8192;
       '';
+      # gixy requires at least twice worker_connections.
+      appendConfig = ''
+        worker_rlimit_nofile 16384;
+      '';
     };
 
     # Open up the ports
