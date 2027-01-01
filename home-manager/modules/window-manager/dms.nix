@@ -41,6 +41,11 @@
       settings = (builtins.fromJSON (builtins.readFile ./dms-settings.json)) // {
         enableFprint = osConfig.services.fprintd.enable;
         greeterEnableFprint = osConfig.services.fprintd.enable;
+
+        # The lock fade screenshots each output from a temporary window. If the
+        # capture misses its deadline, DMS destroys that window while the render
+        # thread is still using it and crashes, taking the lock screen with it.
+        lockScreenAnimations = false;
       };
 
       clipboardSettings = {

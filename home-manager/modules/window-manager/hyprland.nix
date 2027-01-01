@@ -544,6 +544,8 @@ in
             disable_hyprland_logo = true;
             disable_splash_rendering = true;
             focus_on_activate = true;
+            # Let a restarted DMS take the lock back if it dies while locked
+            allow_session_lock_restore = true;
           };
         };
 
